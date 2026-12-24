@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a32">
+<title>Projetos em 3D · Lucas Brito</title>
+<style>
+  :root { --ink:#1e2a32; --mut:#64717c; --acc:#e8a33d; --bg:#eef2f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--ink); color:#fff; padding:calc(env(safe-area-inset-top) + 28px) 20px 26px; }
+  header h1 { margin:0; font-size:30px; line-height:1.1; } header p { margin:8px 0 0; color:#c9d2d9; font-size:15px; }
+  main { max-width:1000px; margin:0 auto; padding:20px 16px 40px; display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+  a.card { display:flex; gap:14px; align-items:center; text-decoration:none; color:inherit; background:#fff; border-radius:16px; padding:12px; box-shadow:0 2px 12px #0001; min-height:44px; }
+  a.card:active { transform:scale(.99); }
+  a.card img { width:84px; height:84px; border-radius:12px; object-fit:cover; flex:none; background:#dfe8ee; }
+  a.card b { display:block; font-size:17px; } a.card span { display:block; font-size:13.5px; color:var(--mut); }
+  a.card em { display:inline-block; margin-top:6px; font-style:normal; font-size:12.5px; font-weight:700; background:var(--acc); padding:3px 9px; border-radius:10px; }
+  footer { text-align:center; font-size:12.5px; color:var(--mut); padding:0 16px 30px; }
+</style>
+</head>
+<body>
+<header><h1>Projetos em 3D</h1><p>Toque num projeto para abrir a maquete no navegador. Funciona no celular.</p></header>
+<main id="list"></main>
+<footer>Eng. Lucas Brito</footer>
+<script>
+{
+  // Para adicionar um projeto: crie a pasta com index.html (e thumb.jpg) e inclua uma linha aqui.
+  const projetos = [
+    { pasta: 'casa-jafe', nome: 'Casa Jafé', desc: 'Residência térrea · 97,94 m² · passeio e 3D livre', data: 'dez/2026' },
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('list').innerHTML = projetos.map(p =>
+    `<a class="card" href="${esc(p.pasta)}/"><img src="${esc(p.pasta)}/thumb.jpg" alt="" loading="lazy"><div><b>${esc(p.nome)}</b><span>${esc(p.desc)}</span><em>Abrir 3D</em></div></a>`).join('');
+}
+</script>
+</body>
+</html>
