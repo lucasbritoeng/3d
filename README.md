@@ -9,3 +9,5 @@ Visualizadores 3D (HTML offline) dos projetos, publicados pelo GitHub Pages.
 | Projeto | Endereço |
 |---|---|
 | Casa Jafé | https://lucasbritoeng.github.io/3d/casa-jafe/ |
+| Garagem Hilton — estrutura metálica | https://lucasbritoeng.github.io/3d/garagem-hilton-estrutura/ |
+| Garagem Hilton — arquitetônico | https://lucasbritoeng.github.io/3d/garagem-hilton-arquitetonico/ |
